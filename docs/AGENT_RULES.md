@@ -37,6 +37,7 @@
 2. **Önce Mobil:** Her ekranı 360px–430px mobil genişlikte taşmadan çalışacak şekilde kur; ardından masaüstünü kontrol et.
 3. **Ağır Bağımlılıktan Kaçın:** Küçük bir yardımcı fonksiyonla çözülebilecek işler için yeni büyük npm paketi ekleme. Docker gerektiren çözüm önerme.
 4. **Türkçe Kullanıcı Metinleri:** Arayüz metinleri, hata mesajları ve kullanıcı bildirimleri doğal Türkçe olmalıdır.
+5. **Tasarım Sistemi Standardı:** Açık / kırık beyaz tema (`#F6F7F9` ana zemin, `#FFFFFF` kart yüzeyi, `#E2E8F0` kenarlık, `#0F172A` metin, `color-scheme: light`) tüm modüllerde korunur; koyu tema hex kodları veya mor glow efektleri eklenmez.
 
 ---
 

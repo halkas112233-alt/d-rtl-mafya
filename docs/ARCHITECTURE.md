@@ -20,7 +20,7 @@
 | Katman | Teknoloji | Kullanım Amacı |
 | :--- | :--- | :--- |
 | **Framework (Frontend + BFF)** | Next.js (App Router) + TypeScript | Sayfalar, SSR/RSC, Server Actions, Route Handlers |
-| **Stil & UI Bileşenleri** | Tailwind CSS + shadcn/ui + Lucide Icons | Koyu tema tabanlı, tutarlı ve erişilebilir oyun kulübü arayüzü |
+| **Stil & UI Bileşenleri** | Tailwind CSS + shadcn/ui + Lucide Icons | Açık / kırık beyaz tema (`#F6F7F9` ana zemin, `#FFFFFF` kart yüzeyi, `#E2E8F0` kenarlık, `#0F172A` metin, `color-scheme: light`) tabanlı, tutarlı ve erişilebilir oyun kulübü arayüzü |
 | **Animasyon** | Framer Motion | Yalnızca gerekli yerlerde (çark, kart açılışı, mikro geçişler) |
 | **Validasyon** | Zod | İstemci formu, Server Action ve API payload doğrulaması |
 | **Veritabanı / Auth / Storage / Realtime** | Supabase Cloud (PostgreSQL) | İlişkisel veri, RLS, oturum yönetimi, dosya depolama, canlı akış |

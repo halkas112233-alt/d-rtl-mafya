@@ -11,10 +11,10 @@
 | Faz | Faz Adı | Bağımlılık | Ana Kapsam / Teslimat | Durum |
 | :---: | :--- | :---: | :--- | :---: |
 | **FAZ 0** | Ürün Keşfi, Karar Kaydı ve Proje Anayasası | — | `docs/` (5 belge), `README.md`, `.gitignore`, `.env.example` | ✅ Tamamlandı |
-| **FAZ 1** | Proje İskeleti ve Geliştirme Altyapısı | FAZ 0 | Next.js App Router, TS, Tailwind, ESLint, Vitest, Zod, `env.ts` | 🟡 İncelemede |
-| **FAZ 2** | Supabase Bağlantısı, Temel Şema ve RLS | FAZ 1 | Çekirdek tablolar (`profiles`, `allowed_members`, `seasons`, `point_transactions`, `reactions`, `comments`, `activity_logs`), RLS ve seed | ⚪ Bekliyor |
-| **FAZ 3** | Kimlik Doğrulama (Auth) ve Beyaz Liste Kilidi | FAZ 2 | Giriş/çıkış, middleware koruması, 4 kişilik beyaz liste engeli | ⚪ Bekliyor |
-| **FAZ 4** | Tasarım Sistemi ve Uygulama Kabuğu (Shell) | FAZ 3 | Koyu tema, 4 üye imza renkleri, 5 sekmeli mobil alt bar, masaüstü sidebar | ⚪ Bekliyor |
+| **FAZ 1** | Proje İskeleti ve Geliştirme Altyapısı | FAZ 0 | Next.js App Router, TS, Tailwind, ESLint, Vitest, Zod, `env.ts` | ✅ Tamamlandı |
+| **FAZ 2** | Tasarım Sistemi ve Uygulama Kabuğu (App Shell) | FAZ 1 | Tailwind v4 `@theme` tokenları, ortak UI bileşenleri, 5 sekmeli mobil/masaüstü kabuk | ✅ Tamamlandı |
+| **FAZ 3** | Supabase Bağlantısı ve Çekirdek Veritabanı Altyapısı | FAZ 2 | `@supabase/ssr`, `0001_core_schema.sql`, `0002_core_rls_and_auth_lock.sql`, seed ve `/api/health/db` | ✅ Tamamlandı |
+| **FAZ 4** | Kimlik Doğrulama ve 4 Kişilik Kapalı Kulüp Kilidi | FAZ 3 | `/login` (üye kartı + şifre), `middleware.ts`, `signInWithMember`, `signOutAction`, defense-in-depth | 🟡 İncelemede |
 | **FAZ 5** | Puan Ekonomisi Motoru ve Liderlik Tablosu | FAZ 2, 4 | Sunucu taraflı ledger servisi, `idempotency_key`, günlük tavan, rozetler, sıralama | ⚪ Bekliyor |
 | **FAZ 6** | Ortak Etkileşim Katmanı ve Kırmızı Çizgi | FAZ 2, 4 | Ortak tepki (`reactions`), yorum (`comments`), aktivite akışı, gizleme bileşeni | ⚪ Bekliyor |
 | **FAZ 7** | Merkez (Dashboard) ve Canlı Akış | FAZ 5, 6 | Canlı özet kartları, hızlı aksiyonlar, Realtime `activity_logs` | ⚪ Bekliyor |

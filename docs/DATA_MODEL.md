@@ -43,24 +43,44 @@ erDiagram
 
 ## 3. Çekirdek Tablolar ve Kolon Sözleşmesi
 
-### 3.1 Kulüp, Üyeler ve Sezonlar
+### 3.1 Kulüp, Üyeler, Duyurular ve Sezonlar
 
 #### `profiles`
 4 yetkili kulüp üyesinin profil bilgileri (Auth `auth.users.id` ile 1-1).
 - `id` `uuid` **PK**, FK → `auth.users(id)` ON DELETE CASCADE
-- `slug` `text` **UNIQUE NOT NULL** (`CHECK (slug IN ('mert', 'emirhan', 'mustafa', 'hamza'))`)
+- `member_slug` `text` **UNIQUE NOT NULL** (`CHECK (member_slug IN ('mert', 'emirhan', 'mustafa', 'hamza'))`)
 - `display_name` `text` NOT NULL
-- `signature_color` `text` NOT NULL (Hex kodu, ör. `#EF4444`)
+- `nickname` `text` NULL
 - `avatar_url` `text` NULL
-- `role` `text` NOT NULL DEFAULT `'member'` (`CHECK (role IN ('member', 'admin'))`)
-- `is_active` `boolean` NOT NULL DEFAULT `true`
+- `accent_color` `text` NOT NULL (Hex kodu, `src/lib/constants/members.ts` ile birebir aynı)
+- `role` `text` NOT NULL DEFAULT `'member'` (`CHECK (role IN ('owner', 'member'))`)
+- `bio` `text` NULL
+- `active_title` `text` NULL
+- `last_seen_at` `timestamptz` NOT NULL DEFAULT `now()`
 - `created_at` `timestamptz` NOT NULL DEFAULT `now()`
+- `updated_at` `timestamptz` NOT NULL DEFAULT `now()`
 
 #### `allowed_members` (Beyaz Liste Kilidi)
 Sadece bu listedeki e-postalar sisteme kabul edilir (maks. 4 aktif kayıt).
-- `email` `text` **PK** (küçük harfe normalize edilmiş)
-- `slug` `text` **UNIQUE NOT NULL**
-- `is_enabled` `boolean` NOT NULL DEFAULT `true`
+- `email` `text` **PK** (`CHECK (email = lower(email))`)
+- `member_slug` `text` **UNIQUE NOT NULL** (`CHECK (member_slug IN ('mert', 'emirhan', 'mustafa', 'hamza'))`)
+- `display_name` `text` NOT NULL
+- `accent_color` `text` NOT NULL
+- `role` `text` NOT NULL DEFAULT `'member'` (`CHECK (role IN ('owner', 'member'))`)
+- `is_claimed` `boolean` NOT NULL DEFAULT `false`
+- `created_at` `timestamptz` NOT NULL DEFAULT `now()`
+
+#### `club_announcements`
+Kulüp içi sabitlenebilir duyurular ve etkinlik hatırlatmaları (FAZ 3 çekirdek şema).
+- `id` `uuid` **PK**
+- `author_id` `uuid` NOT NULL FK → `profiles(id)` ON DELETE CASCADE
+- `title` `text` NOT NULL
+- `body` `text` NOT NULL
+- `event_at` `timestamptz` NULL
+- `is_pinned` `boolean` NOT NULL DEFAULT `false`
+- `created_at` `timestamptz` NOT NULL DEFAULT `now()`
+- `updated_at` `timestamptz` NOT NULL DEFAULT `now()`
+- **İndeks:** `(is_pinned DESC, created_at DESC)`
 
 #### `seasons`
 Liderlik tablosu dönemleri.
@@ -118,16 +138,15 @@ Liderlik tablosu dönemleri.
 - **İndeks:** `(target_type, target_id, created_at ASC)`
 
 #### `activity_logs`
-Merkez (Dashboard) canlı akışı ve denetim günlüğü.
+Merkez (Dashboard) canlı akışı ve denetim günlüğü (FAZ 3 çekirdek şema).
 - `id` `uuid` **PK**
-- `actor_id` `uuid` NULL FK → `profiles(id)` (anonim olaylarda `NULL`)
-- `event_type` `text` NOT NULL
-- `target_type` `text` NULL
-- `target_id` `uuid` NULL
-- `summary` `text` NOT NULL
-- `meta` `jsonb` NOT NULL DEFAULT `'{}'`
+- `actor_id` `uuid` NULL FK → `profiles(id)` ON DELETE SET NULL (anonim olaylarda `NULL`)
+- `module` `text` NOT NULL
+- `action_type` `text` NOT NULL
+- `summary_text` `text` NOT NULL
+- `target_id` `text` NULL
 - `created_at` `timestamptz` NOT NULL DEFAULT `now()`
-- **İndeks:** `(created_at DESC)`
+- **İndeksler:** `(created_at DESC)`, `(actor_id, created_at DESC)`
 
 #### `notifications`
 - `id` `uuid` **PK**

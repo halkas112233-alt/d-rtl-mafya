@@ -10,7 +10,7 @@
 
 **DÖRTLÜ MAFYA**, yalnızca 4 kişilik kapalı bir arkadaş grubunun kullanması için tasarlanmış; rekabet, mizah, anı biriktirme ve günlük etkileşimi tek bir mobil öncelikli (mobile-first) web/PWA uygulamasında birleştiren özel bir **oyun kulübü platformudur**.
 
-Uygulama sıradan bir yönetim paneli (admin dashboard) değildir. Koyu tema tabanlı, yüksek kontrastlı, her üyenin sabit imza rengiyle ayrıştığı, hızlı ve eğlenceli bir **özel kulüp merkezi** olarak tasarlanır.
+Uygulama sıradan bir yönetim paneli (admin dashboard) değildir. Açık / kırık beyaz tema tabanlı (`#F6F7F9` ana zemin, `#FFFFFF` kart yüzeyi, `#E2E8F0` kenarlık, `#0F172A` metin, `color-scheme: light`), yüksek kontrastlı, her üyenin sabit imza rengiyle ayrıştığı, hızlı ve eğlenceli bir **özel kulüp merkezi** olarak tasarlanır.
 
 ---
 
@@ -31,7 +31,7 @@ Uygulama sıradan bir yönetim paneli (admin dashboard) değildir. Koyu tema tab
 
 ## 3. Tasarım Anayasası (Ürün Perspektifi)
 
-- **Estetik:** Koyu tema (dark-first), yüksek kontrast, keskin hiyerarşi, modern oyun kulübü atmosferi.
+- **Estetik:** Açık / kırık beyaz tema (`#F6F7F9` ana zemin, `#FFFFFF` kart yüzeyi, `#E2E8F0` kenarlık, `#0F172A` metin, `color-scheme: light`), yüksek kontrast, keskin hiyerarşi, gözü yormayan modern oyun kulübü atmosferi.
 - **Mobil Öncelik:** Birincil hedef ekran aralığı **360px – 430px** (Android Chrome PWA tam uyumlu). Tek elle başparmak kullanımına uygun **5 sekmeli alt navigasyon**.
 - **Masaüstü:** Aynı 5 ana bölümü sunan sabit **sol kenar çubuğu (sidebar)**.
 - **5 Ana Navigasyon Sekmesi:**
